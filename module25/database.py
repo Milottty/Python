@@ -2,8 +2,10 @@ from fastapi import FastAPI
 import sqlite3
 from models import Movie, MovieBase
 from  typing import Any,List
+import uvicorn
 
-from sdisdi.app import response
+
+
 
 app=FastAPI()
 
@@ -111,11 +113,11 @@ def delete_movie(movie_id:int):
 
 def main():
     # movie1=MovieBase(title='test1', director='xzv', genre='Fantasy', year_of_release=2022)
-    movies=read_movies()
-    for movie in movies:
-        print(f" {movie.id}.{movie.title} - {movie.year_of_release} directed by {movie.director} in the genre of {movie.genre}")
-    print(read_movie(movie_id=3))
-
+    # movies=read_movies()
+    # for movie in movies:
+    #     print(f" {movie.id}.{movie.title} - {movie.year_of_release} directed by {movie.director} in the genre of {movie.genre}")
+    # print(read_movie(movie_id=3))
+    uvicorn.run("database:app", host='127.0.0.1', port=8000, reload=True)
 
 if __name__=="__main__":
     main()
