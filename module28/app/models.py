@@ -3,7 +3,7 @@ from typing import Optional
 
 
 class Item(BaseModel):
-    id:str
+    id:int
     name:str
     description:Optional[str]=None
 

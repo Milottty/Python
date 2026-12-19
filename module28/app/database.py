@@ -1,4 +1,5 @@
 import sqlite3
+from pandas.errors import DatabaseError
 
 def get_db_conn():
     conn=sqlite3.connect('database.db')
@@ -20,3 +21,5 @@ def init_db():
         print(e)
     finally:
         conn.close()
+
+
